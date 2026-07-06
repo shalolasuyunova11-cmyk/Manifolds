@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manifoldlar — Ta'rif va Teoremalar</title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js" async></script>
+<style>
+  :root{
+    --ink:#1c2430;
+    --paper:#f7f5f0;
+    --paper2:#eeece4;
+    --accent:#8a3b2b;
+    --accent2:#3a5a6b;
+    --rule:#d8d3c6;
+    --muted:#5c6470;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Iowan Old Style','Palatino Linotype',Georgia,serif;
+    line-height:1.65;
+  }
+  .wrap{max-width:780px;margin:0 auto;padding:0 24px 120px;}
+
+  header.hero{
+    padding:90px 24px 60px;
+    max-width:780px;
+    margin:0 auto;
+    border-bottom:1px solid var(--rule);
+  }
+  .eyebrow{
+    font-family:'Courier New',monospace;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    font-size:12px;
+    color:var(--accent);
+    margin-bottom:18px;
+  }
+  h1.title{
+    font-size:clamp(34px,5vw,52px);
+    margin:0 0 14px;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+  }
+  .subtitle{
+    font-size:18px;
+    color:var(--muted);
+    font-style:italic;
+    max-width:60ch;
+  }
+
+  nav.toc{
+    margin:36px 0 0;
+    padding:20px 22px;
+    background:var(--paper2);
+    border-left:3px solid var(--accent2);
+    font-family:'Courier New',monospace;
+    font-size:13px;
+  }
+  nav.toc a{ color:var(--accent2); text-decoration:none; }
+  nav.toc a:hover{ text-decoration:underline; }
+  nav.toc ol{ margin:8px 0 0; padding-left:20px; }
+  nav.toc li{ margin:4px 0; }
+
+  section{ padding:56px 0; border-bottom:1px solid var(--rule); }
+  section:last-of-type{ border-bottom:none; }
+
+  .sec-label{
+    font-family:'Courier New',monospace;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent2);
+    margin-bottom:8px;
+  }
+  h2{
+    font-size:28px;
+    margin:0 0 20px;
+    font-weight:600;
+  }
+  h3{
+    font-size:19px;
+    margin:32px 0 10px;
+    color:var(--accent);
+    font-weight:600;
+  }
+  p{ margin:0 0 16px; font-size:17px; }
+
+  .box{
+    background:var(--paper2);
+    border:1px solid var(--rule);
+    border-radius:2px;
+    padding:22px 24px;
+    margin:20px 0;
+    position:relative;
+  }
+  .box::before{
+    content:attr(data-label);
+    position:absolute;
+    top:-11px; left:20px;
+    background:var(--paper);
+    padding:0 10px;
+    font-family:'Courier New',monospace;
+    font-size:12px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--accent);
+    border:1px solid var(--rule);
+  }
+  .box.theorem{ border-color:var(--accent2); }
+  .box.theorem::before{ color:var(--accent2); border-color:var(--accent2); }
+  .box.example{ border-style:dashed; }
+
+  .qed{ float:right; font-family:'Courier New',monospace; }
+
+  svg.diagram{ display:block; margin:28px auto; max-width:100%; }
+  figcaption{
+    text-align:center;
+    font-size:13px;
+    color:var(--muted);
+    font-style:italic;
+    margin-top:-14px;
+  }
+
+  code, .var{ font-family:'Courier New',monospace; }
+
+  footer{
+    max-width:780px;
+    margin:0 auto;
+    padding:40px 24px 80px;
+    color:var(--muted);
+    font-size:13px;
+    font-family:'Courier New',monospace;
+  }
+
+  ::selection{ background:#e8c9b8; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="eyebrow">Egri chiziqlar va sirtlar &middot; Ma'ruza qo'shimchasi</div>
+  <h1 class="title">Manifoldlar</h1>
+  <p class="subtitle">Lokal ravishda Yevklid fazosiga o'xshash, ammo global tuzilishi butunlay boshqacha bo'lishi mumkin bo'lgan fazolar haqida.</p>
+
+  <nav class="toc">
+    Mundarija
+    <ol>
+      <li><a href="#motivatsiya">Motivatsiya</a></li>
+      <li><a href="#topologik">Topologik manifold — ta'rif</a></li>
+      <li><a href="#chart">Chart va atlas</a></li>
+      <li><a href="#smooth">Silliq manifold</a></li>
+      <li><a href="#misollar">Misollar</a></li>
+      <li><a href="#teoremalar">Asosiy teoremalar</a></li>
+      <li><a href="#tangent">Urinma fazo</a></li>
+    </ol>
+  </nav>
+</header>
+
+<div class="wrap">
+
+<section id="motivatsiya">
+  <div class="sec-label">§0</div>
+  <h2>Nega manifold kerak?</h2>
+  <p>Yer sharining yuzasini olaylik. Har qanday kichik hudud — masalan, bitta shahar xaritasi — tekis qog'ozda mukammal tasvirlanadi: bu yerda $\mathbb{R}^2$ ning oddiy geometriyasi ishlaydi. Lekin butun Yer shari bitta tekis xaritada buzilishlarsiz tasvirlanmaydi.</p>
+  <p>Manifold tushunchasi aynan shu holatni rasmiylashtiradi: <strong>global miqyosda murakkab, lekin lokal miqyosda $\mathbb{R}^n$ ga o'xshash</strong> bo'lgan fazo.</p>
+</section>
+
+<section id="topologik">
+  <div class="sec-label">§1</div>
+  <h2>Topologik manifold</h2>
+  <div class="box" data-label="Ta'rif 1.1">
+    <p>$M$ topologik fazo <strong>$n$-o'lchamli topologik manifold</strong> deyiladi, agar quyidagi shartlar bajarilsa:</p>
+    <p>(i) $M$ — <em>Hausdorff</em> fazo (ixtiyoriy ikki turli nuqta kesishmaydigan ochiq atroflarga ega);</p>
+    <p>(ii) $M$ — <em>ikkinchi sanaladigan</em> (countable bazaga ega);</p>
+    <p>(iii) har bir nuqta $p \in M$ uchun ochiq atrof $U \subset M$ va gomeomorfizm
+    $$\varphi: U \longrightarrow \varphi(U) \subset \mathbb{R}^n$$
+    mavjud, bunda $\varphi(U)$ — $\mathbb{R}^n$ dagi ochiq to'plam.</p>
+  </div>
+  <p>(i) va (ii) shartlari texnik bo'lib, patologik holatlarni (masalan, "ikki boshli chiziq" kabi hodisalarni) chetlab o'tish uchun kiritiladi. Asosiy g'oya — (iii) da: <em>har bir nuqta atrofida manifold $\mathbb{R}^n$ dan farq qilmaydi</em>.</p>
+</section>
+
+<section id="chart">
+  <div class="sec-label">§2</div>
+  <h2>Chart va atlas</h2>
+  <p>Juftlik $(U, \varphi)$ — <strong>chart</strong> (yoki koordinata sistemasi) deyiladi. Agar ikkita chart $(U_\alpha, \varphi_\alpha)$ va $(U_\beta, \varphi_\beta)$ kesishsa, ya'ni $U_\alpha \cap U_\beta \neq \emptyset$, u holda <strong>o'tish funksiyasi</strong> (transition map) hosil bo'ladi:</p>
+  <p>$$\varphi_\beta \circ \varphi_\alpha^{-1} : \varphi_\alpha(U_\alpha \cap U_\beta) \longrightarrow \varphi_\beta(U_\alpha \cap U_\beta)$$</p>
+
+  <svg class="diagram" viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="320" cy="130" rx="280" ry="105" fill="none" stroke="#1c2430" stroke-width="1.5"/>
+    <circle cx="230" cy="130" r="90" fill="#8a3b2b" fill-opacity="0.10" stroke="#8a3b2b" stroke-width="1.5"/>
+    <circle cx="410" cy="130" r="90" fill="#3a5a6b" fill-opacity="0.10" stroke="#3a5a6b" stroke-width="1.5"/>
+    <text x="150" y="90" font-family="Georgia,serif" font-size="16" fill="#8a3b2b">U&#945;</text>
+    <text x="490" y="90" font-family="Georgia,serif" font-size="16" fill="#3a5a6b">U&#946;</text>
+    <text x="315" y="135" font-family="Georgia,serif" font-size="13" fill="#1c2430">U&#945;&#8745;U&#946;</text>
+    <text x="60" y="245" font-family="Georgia,serif" font-size="14" fill="#1c2430">M</text>
+
+    <line x1="230" y1="230" x2="150" y2="290" stroke="#8a3b2b" stroke-width="1" stroke-dasharray="3,3"/>
+    <line x1="410" y1="230" x2="500" y2="290" stroke="#3a5a6b" stroke-width="1" stroke-dasharray="3,3"/>
+  </svg>
+  <figcaption>Ikki chart o'zaro kesishgan hudud — o'tish funksiyasi shu yerda aniqlanadi.</figcaption>
+
+  <div class="box" data-label="Ta'rif 2.1">
+    <p>$M$ dagi <strong>atlas</strong> — shunday chartlar to'plami $\{(U_\alpha, \varphi_\alpha)\}_{\alpha \in A}$ ki, $\bigcup_\alpha U_\alpha = M$, ya'ni chartlar butun manifoldni qoplaydi.</p>
+  </div>
+</section>
+
+<section id="smooth">
+  <div class="sec-label">§3</div>
+  <h2>Silliq (differensiallanuvchi) manifold</h2>
+  <p>Topologik manifold o'zi hali hisoblash (differensiallash, integrallash) imkonini bermaydi — buning uchun o'tish funksiyalariga qo'shimcha shart qo'yamiz.</p>
+  <div class="box" data-label="Ta'rif 3.1">
+    <p>Atlas <strong>silliq</strong> ($C^\infty$) deyiladi, agar barcha o'tish funksiyalari
+    $$\varphi_\beta \circ \varphi_\alpha^{-1}$$
+    $C^\infty$ sinfiga tegishli bo'lsa (ya'ni cheksiz marta differensiallanuvchi bo'lsa).</p>
+    <p>$M$ ustidagi maksimal silliq atlas <strong>silliq struktura</strong> deyiladi, va $(M, \{\varphi_\alpha\})$ juftligi <strong>silliq manifold</strong> deb ataladi.</p>
+  </div>
+  <p>Bu yerdagi nozik nuqta: silliqlik $M$ ning o'zida emas, balki <em>chartlar orasidagi o'tishda</em> aniqlanadi — chunki $M$ ning o'zida differensiallash tug'ilishtan mavjud emas, biz uni $\mathbb{R}^n$ dan "qarz" olamiz.</p>
+</section>
+
+<section id="misollar">
+  <div class="sec-label">§4</div>
+  <h2>Misollar</h2>
+
+  <div class="box example" data-label="Misol 4.1">
+    <p><strong>$\mathbb{R}^n$ o'zi.</strong> Bitta chart $(\mathbb{R}^n, \mathrm{id})$ yetarli — eng oddiy silliq manifold.</p>
+  </div>
+
+  <div class="box example" data-label="Misol 4.2">
+    <p><strong>Sfera $S^n$.</strong> Ikkita stereografik proyeksiya chartlari (shimoliy va janubiy qutbdan) $S^n$ ni to'liq qoplaydi. Ular orasidagi o'tish funksiyasi
+    $$x \mapsto \frac{x}{|x|^2}$$
+    ko'rinishida bo'lib, $C^\infty$ dir — demak $S^n$ silliq manifold.</p>
+  </div>
+
+  <div class="box example" data-label="Misol 4.3">
+    <p><strong>Proyektiv fazo $\mathbb{RP}^n$.</strong> $\mathbb{R}^{n+1}\setminus\{0\}$ dagi to'g'ri chiziqlar to'plami sifatida aniqlanadi; $n+1$ ta standart chart bilan qoplanadi va o'tish funksiyalari ratsional (demak silliq) bo'ladi.</p>
+  </div>
+
+  <div class="box example" data-label="Misol 4.4">
+    <p><strong>Tor $T^2 = S^1 \times S^1$.</strong> Ikki manifoldning ko'paytmasi yana manifold bo'ladi — bu umumiy faktning natijasi.</p>
+  </div>
+</section>
+
+<section id="teoremalar">
+  <div class="sec-label">§5</div>
+  <h2>Asosiy teoremalar</h2>
+
+  <div class="box theorem" data-label="Teorema 5.1 — O'lchamning invariantligi">
+    <p>Agar $U \subset \mathbb{R}^m$ va $V \subset \mathbb{R}^n$ ochiq to'plamlar bo'lib, $U$ va $V$ orasida gomeomorfizm mavjud bo'lsa, u holda $m = n$.</p>
+    <p style="margin-bottom:0;"><em>(Bu — Brouwerning domen invariantligi teoremasidan kelib chiqadi.)</em></p>
+  </div>
+  <p>Bu teorema muhim, chunki u manifold o'lchami $n$ ning <strong>yaxshi aniqlangan</strong> ekanligini kafolatlaydi — ya'ni bitta manifold turli chartlarda turli $n$ qiymatlarga ega bo'lib qolmaydi.</p>
+
+  <div class="box theorem" data-label="Teorema 5.2 — Kompaktlik va qoplama">
+    <p>Agar $M$ — kompakt manifold bo'lsa, u holda uni chekli sondagi chartlar bilan qoplash mumkin.</p>
+  </div>
+  <p>Bu natija amaliy jihatdan muhim: kompakt manifold ustida integral olish yoki qism birlikni (partition of unity) qurish uchun cheksiz chartlar bilan ishlashga hojat yo'q.</p>
+
+  <div class="box theorem" data-label="Teorema 5.3 — O'tish funksiyalarining guruh xossasi">
+    <p>Uch chart $(U_\alpha,\varphi_\alpha)$, $(U_\beta,\varphi_\beta)$, $(U_\gamma,\varphi_\gamma)$ o'zaro kesishsa, mos hududda
+    $$\varphi_\gamma \circ \varphi_\beta^{-1} \circ \varphi_\beta \circ \varphi_\alpha^{-1} = \varphi_\gamma \circ \varphi_\alpha^{-1}$$
+    bajariladi — ya'ni o'tish funksiyalari <em>kotsikl sharti</em>ni qanoatlantiradi.</p>
+    <span class="qed">&#8718;</span>
+  </div>
+</section>
+
+<section id="tangent">
+  <div class="sec-label">§6</div>
+  <h2>Urinma fazo</h2>
+  <p>Manifold har bir nuqtada lokal ravishda $\mathbb{R}^n$ ga o'xshasa-da, unda vektorlarni to'g'ridan-to'g'ri qo'shib bo'lmaydi (chunki $M$ chiziqli fazo emas). Buning o'rniga har bir nuqtada alohida chiziqli fazo — <strong>urinma fazo</strong> — quramiz.</p>
+
+  <div class="box" data-label="Ta'rif 6.1">
+    <p>$p \in M$ nuqtadagi <strong>urinma fazo</strong> $T_pM$ — $p$ orqali o'tuvchi silliq egri chiziqlar
+    $$\gamma: (-\varepsilon,\varepsilon) \to M, \quad \gamma(0)=p$$
+    ning ekvivalentlik sinflari to'plami bo'lib, bunda $\gamma_1 \sim \gamma_2$ agar biror chart $\varphi$ da
+    $$(\varphi \circ \gamma_1)'(0) = (\varphi \circ \gamma_2)'(0)$$
+    bo'lsa.</p>
+  </div>
+  <p>$T_pM$ o'zi $n$-o'lchamli vektor fazo bo'lib, chart $\varphi = (x^1,\dots,x^n)$ tanlanganda bazis sifatida $\left\{\frac{\partial}{\partial x^1}\Big|_p, \dots, \frac{\partial}{\partial x^n}\Big|_p\right\}$ olinadi.</p>
+
+  <p>Barcha urinma fazolarni birlashtirib, <strong>urinma bog'lam</strong> $TM = \bigsqcup_{p\in M} T_pM$ hosil qilinadi — bu keyingi ma'ruzada Frenet freymi va vektor maydonlarini qurish uchun asos bo'ladi.</p>
+</section>
+
+</div>
+
+<footer>
+  Curves and Surfaces &middot; Manifoldlar qo'shimchasi &middot; $\S 1$&ndash;$\S 6$
+</footer>
+
+</body>
+</html>
